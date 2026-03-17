@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KI-Botschafter-Programm 2026 — Terminplan & Zeitinvest</title>
+<style>
+:root {
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #555;
+  --color-text-tertiary: #888;
+  --color-border-primary: #333;
+  --color-border-secondary: #ccc;
+  --color-border-tertiary: #e0e0e0;
+  --color-background-secondary: #f7f7f5;
+  --color-background-tertiary: #eee;
+  --color-background-info: #eef4ff;
+  --border-radius-lg: 12px;
+  --border-radius-md: 8px;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--color-text-primary);
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+  line-height: 1.5;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+.wrap{max-width:880px;width:100%;padding:1rem 0;}
+.title-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px;border-bottom:2px solid var(--color-border-primary);padding-bottom:12px;}
+.title-row h1{font-size:22px;font-weight:500;}
+.title-row span{font-size:12px;color:var(--color-text-tertiary);}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px;}
+.card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 14px 10px;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.card.ps::before{background:#1D9E75;} .card.ml::before{background:#534AB7;} .card.bc::before{background:#BA7517;} .card.uc::before{background:#993C1D;} .card.tot::before{background:#185FA5;}
+.card .num{font-size:28px;font-weight:500;line-height:1.1;}
+.card .lab{font-size:11px;color:var(--color-text-secondary);margin-top:2px;}
+.card .meta{font-size:10px;color:var(--color-text-tertiary);margin-top:4px;}
+
+.explainer{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:20px 22px;margin-bottom:20px;}
+.explainer h2{font-size:16px;font-weight:500;margin-bottom:12px;}
+.explainer p{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:10px;}
+.explainer p:last-child{margin-bottom:0;}
+.format-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;}
+.format-box{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:var(--border-radius-md);background:var(--color-background-secondary);}
+.format-dot{width:8px;height:8px;border-radius:50%;margin-top:4px;flex-shrink:0;}
+.format-box .f-title{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.format-box .f-desc{font-size:11px;color:var(--color-text-secondary);margin-top:1px;}
+.week-strip{display:flex;gap:2px;margin:14px 0 6px;align-items:stretch;}
+.week-day{flex:1;text-align:center;border-radius:var(--border-radius-md);padding:8px 4px;font-size:11px;}
+.week-day .wd{font-weight:500;font-size:12px;margin-bottom:2px;}
+.week-day .wf{font-size:10px;color:var(--color-text-secondary);}
+.wd-active{border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);}
+.wd-empty{opacity:0.35;}
+.module-anatomy{display:flex;align-items:center;gap:6px;margin:14px 0;padding:12px 14px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);flex-wrap:wrap;}
+.ma-step{display:flex;align-items:center;gap:6px;font-size:12px;padding:5px 10px;border-radius:6px;font-weight:500;}
+.ma-arrow{color:var(--color-text-tertiary);font-size:14px;}
+
+.invest{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+.invest-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px 18px;}
+.invest-card h3{font-size:14px;font-weight:500;margin-bottom:12px;}
+.ring-row{display:flex;align-items:center;gap:20px;}
+.ring-wrap{position:relative;width:140px;height:140px;flex-shrink:0;}
+.ring-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;}
+.ring-center .big{font-size:28px;font-weight:500;display:block;line-height:1;}
+.ring-center .small{font-size:11px;color:var(--color-text-tertiary);}
+.ring-items{display:flex;flex-direction:column;gap:6px;flex:1;}
+.ring-item{display:flex;align-items:center;gap:8px;font-size:13px;}
+.ring-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.ring-item span:last-child{margin-left:auto;font-weight:500;color:var(--color-text-secondary);}
+.fmt-bars{display:flex;flex-direction:column;gap:8px;}
+.fmt-bar{display:flex;align-items:center;gap:8px;}
+.fmt-label{width:130px;font-size:12px;color:var(--color-text-secondary);text-align:right;flex-shrink:0;}
+.fmt-track{flex:1;height:24px;border-radius:6px;background:var(--color-background-tertiary);overflow:hidden;}
+.fmt-fill{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:11px;font-weight:500;color:#fff;}
+.fmt-count{width:36px;font-size:12px;color:var(--color-text-tertiary);text-align:right;flex-shrink:0;}
+
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.legend span{font-size:11px;padding:4px 12px;border-radius:6px;font-weight:500;}
+.t-ps{background:#E1F5EE;color:#085041;}
+.t-ml{background:#EEEDFE;color:#3C3489;}
+.t-bc{background:#FAEEDA;color:#633806;}
+.t-uc{background:#FAECE7;color:#712B13;}
+.t-as{background:#F1EFE8;color:#444441;}
+
+.row{display:grid;grid-template-columns:36px 110px minmax(0,1fr) 110px minmax(0,1fr);gap:0;border-bottom:0.5px solid var(--color-border-tertiary);align-items:start;font-size:13px;}
+.row>div{padding:7px 10px;}
+.row:hover{background:var(--color-background-secondary);}
+.row.hdr{font-weight:500;font-size:11px;color:var(--color-text-secondary);background:var(--color-background-secondary);border-radius:var(--border-radius-md) var(--border-radius-md) 0 0;position:sticky;top:0;z-index:2;}
+.nr{color:var(--color-text-tertiary);text-align:right;font-size:12px;}
+.tag{font-size:11px;padding:2px 9px;border-radius:5px;display:inline-block;white-space:nowrap;font-weight:500;}
+.mod{font-size:10px;padding:2px 6px;border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-tertiary);display:inline-block;margin-left:5px;}
+.hint{font-size:12px;color:var(--color-text-secondary);}
+.fmt2{font-size:12px;color:var(--color-text-secondary);}
+.mo-hdr{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 4px;border-top:2px solid var(--color-border-secondary);margin-top:10px;}
+.mo-hdr h2{font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:0.5px;}
+.mo-hdr span{font-size:11px;color:var(--color-text-tertiary);}
+.row-ms{background:var(--color-background-info);}
+.footer-note{font-size:11px;color:var(--color-text-tertiary);margin-top:14px;padding:10px 14px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);}
+
+@media (max-width: 700px) {
+  .cards{grid-template-columns:repeat(2,1fr);}
+  .invest{grid-template-columns:1fr;}
+  .format-grid{grid-template-columns:1fr;}
+  .row{grid-template-columns:28px 80px minmax(0,1fr) 80px minmax(0,1fr);font-size:12px;}
+  .module-anatomy{flex-direction:column;align-items:flex-start;}
+  .ring-row{flex-direction:column;}
+}
+
+@media print {
+  body{padding:0;}
+  .row.hdr{position:static;}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<div class="title-row">
+<h1>Terminplan &amp; Zeitinvest</h1>
+<span>KI-Botschafter-Programm 2026 &middot; M&auml;rz – September</span>
+</div>
+
+<!-- STATS -->
+<div class="cards">
+<div class="card tot"><div class="num">38</div><div class="lab">Termine gesamt</div><div class="meta">7 Monate</div></div>
+<div class="card ml"><div class="num">9</div><div class="lab">Modul-Lives</div><div class="meta">Do 9:00 &middot; 60–90min</div></div>
+<div class="card bc"><div class="num">6</div><div class="lab">Botschafter-Calls</div><div class="meta">Di monatlich &middot; 90min</div></div>
+<div class="card uc"><div class="num">6</div><div class="lab">Use-Case-Check-ins</div><div class="meta">Do alle 3 Wo &middot; 90min</div></div>
+<div class="card ps"><div class="num">17</div><div class="lab">Sprechstunde Mi</div><div class="meta">Prompt- bis Jun &middot; Trainer- ab Jul</div></div>
+</div>
+
+<!-- EXPLAINER -->
+<div class="explainer">
+<h2>So ist das Programm aufgebaut</h2>
+
+<p>Das Programm besteht aus <strong>6 Pflichtmodulen</strong> in zwei Etappen. Jedes Modul folgt dem gleichen Prinzip:</p>
+
+<div class="module-anatomy">
+<span class="ma-step" style="background:#EEEDFE;color:#3C3489;">Selbstlernen (async)</span>
+<span class="ma-arrow">&rarr;</span>
+<span class="ma-step" style="background:#EEEDFE;color:#3C3489;">Live-Session (Do 9:00)</span>
+<span class="ma-arrow">&rarr;</span>
+<span class="ma-step" style="background:#F1EFE8;color:#444441;">Ausprobieren &amp; Anwenden</span>
+<span class="ma-arrow">&rarr;</span>
+<span class="ma-step" style="background:#FAECE7;color:#712B13;">Check-in (Do 9:00)</span>
+</div>
+
+<p>Zuerst erarbeitet ihr euch die Inhalte selbst&auml;ndig. In der Live-Session wenden wir sie gemeinsam an. Danach probiert ihr das Gelernte in eurem Alltag aus. Im Check-in besprechen wir, was funktioniert hat und wo es hakt.</p>
+
+<p>Parallel dazu laufen vier wiederkehrende Formate, die euch durch das gesamte Programm begleiten:</p>
+
+<div class="format-grid">
+<div class="format-box"><div class="format-dot" style="background:#1D9E75;"></div><div><div class="f-title">Promptsprechstunde &middot; Mi</div><div class="f-desc">60 Min, offen f&uuml;r alle. Fragen stellen, Prompts testen, Probleme l&ouml;sen. Weekly bis Mai, biweekly ab Juni. Ab Juli: Trainer-Sprechstunde (Fokus Weitergabe &amp; Multiplikation).</div></div></div>
+<div class="format-box"><div class="format-dot" style="background:#534AB7;"></div><div><div class="f-title">Modul-Live &middot; Do 9:00</div><div class="f-desc">60–90 Min, nur Botschafter. Hands-on zum jeweiligen Modul. Wechselt sich mit dem Check-in ab.</div></div></div>
+<div class="format-box"><div class="format-dot" style="background:#BA7517;"></div><div><div class="f-title">Botschafter-Call &middot; Di (monatlich)</div><div class="f-desc">90 Min, nur Botschafter. Community-Austausch, Use-Case-Showcase, Governance-Updates.</div></div></div>
+<div class="format-box"><div class="format-dot" style="background:#993C1D;"></div><div><div class="f-title">Use-Case-Check-in &middot; Do 9:00</div><div class="f-desc">90 Min, nur Botschafter. Erfahrungen teilen, Piloten besprechen. Wechselt sich mit dem Modul-Live ab.</div></div></div>
+</div>
+
+<p>Modul-Live und Use-Case-Check-in teilen sich den Donnerstag-Slot &mdash; sie wechseln sich ab, sodass ihr nie beides in einer Woche habt. Der Mittwoch geh&ouml;rt der Promptsprechstunde, der Dienstag dem monatlichen Botschafter-Call.</p>
+
+<div class="week-strip">
+<div class="week-day wd-empty"><div class="wd">Mo</div><div class="wf">&mdash;</div></div>
+<div class="week-day wd-active" style="border-color:#BA7517;"><div class="wd">Di</div><div class="wf" style="color:#BA7517;">Botschafter-Call</div><div class="wf">(1&times; / Monat)</div></div>
+<div class="week-day wd-active" style="border-color:#1D9E75;"><div class="wd">Mi</div><div class="wf" style="color:#1D9E75;">Prompt- / Trainer-Sprechstunde</div><div class="wf">(weekly / biweekly)</div></div>
+<div class="week-day wd-active" style="border-color:#534AB7;"><div class="wd">Do 9:00</div><div class="wf" style="color:#534AB7;">Modul-Live</div><div class="wf">oder</div><div class="wf" style="color:#993C1D;">Check-in</div><div class="wf">(im Wechsel)</div></div>
+<div class="week-day wd-empty"><div class="wd">Fr</div><div class="wf">&mdash;</div></div>
+</div>
+
+<p style="font-size:11px;color:var(--color-text-tertiary);margin-top:6px;">Zus&auml;tzlich: 1:1 Coaching mit Nina jederzeit buchbar (30–45 Min).</p>
+</div>
+
+<!-- TIME INVESTMENT -->
+<div class="invest">
+<div class="invest-card">
+<h3>Dein Zeitinvest pro Woche</h3>
+<div class="ring-row">
+<div class="ring-wrap">
+<canvas id="ring" width="140" height="140"></canvas>
+<div class="ring-center"><span class="big">~4h</span><span class="small">pro Woche</span></div>
+</div>
+<div class="ring-items">
+<div class="ring-item"><div class="ring-dot" style="background:#534AB7"></div>Live-Termine<span>~1,5h</span></div>
+<div class="ring-item"><div class="ring-dot" style="background:#1D9E75"></div>Async &amp; Selbstlernen<span>~1,5h</span></div>
+<div class="ring-item"><div class="ring-dot" style="background:#185FA5"></div>Eigenes Ausprobieren<span>~1h</span></div>
+</div>
+</div>
+<div style="margin-top:12px;font-size:11px;color:var(--color-text-tertiary);">Die Sprechstunde Mi ist freiwillig. Async-Phasen sind flexibel einteilbar.</div>
+</div>
+<div class="invest-card">
+<h3>Stunden pro Format</h3>
+<div class="fmt-bars">
+<div class="fmt-bar"><span class="fmt-label">Sprechstunde Mi</span><div class="fmt-track"><div class="fmt-fill" style="width:100%;background:#1D9E75;">17h</div></div><div class="fmt-count">17&times;</div></div>
+<div class="fmt-bar"><span class="fmt-label">Modul-Lives</span><div class="fmt-track"><div class="fmt-fill" style="width:71%;background:#534AB7;">12h</div></div><div class="fmt-count">9&times;</div></div>
+<div class="fmt-bar"><span class="fmt-label">Botschafter-Calls</span><div class="fmt-track"><div class="fmt-fill" style="width:53%;background:#BA7517;">9h</div></div><div class="fmt-count">6&times;</div></div>
+<div class="fmt-bar"><span class="fmt-label">Check-ins</span><div class="fmt-track"><div class="fmt-fill" style="width:53%;background:#993C1D;">9h</div></div><div class="fmt-count">6&times;</div></div>
+<div class="fmt-bar"><span class="fmt-label">Selbstlernphasen</span><div class="fmt-track"><div class="fmt-fill" style="width:76%;background:#888780;">~13h</div></div><div class="fmt-count">async</div></div>
+<div class="fmt-bar"><span class="fmt-label">Eigenes Ausprobieren</span><div class="fmt-track"><div class="fmt-fill" style="width:88%;background:#185FA5;">~15h</div></div><div class="fmt-count">flexibel</div></div>
+</div>
+</div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+<span class="t-ps">Prompt- / Trainer-Sprechstunde Mi</span>
+<span class="t-ml">Modul-Live Do 9:00</span>
+<span class="t-bc">Botschafter-Call Di</span>
+<span class="t-uc">Use-Case-Check-in Do 9:00</span>
+<span class="t-as">Async / Meilenstein</span>
+</div>
+
+<div id="cal"></div>
+
+<div class="footer-note">
+Alle Live-Termine finden via Microsoft Teams statt. Der Kick-off am 13.03. lief &uuml;ber Zoom. Der AI Day im September ist als Pr&auml;senzveranstaltung geplant.
+</div>
+</div>
+
+<script>
+const ctx = document.getElementById('ring').getContext('2d');
+const cx=70,cy=70,r=58,lw=14;
+const segs = [{v:1.5,c:'#534AB7'},{v:1.5,c:'#1D9E75'},{v:1,c:'#185FA5'}];
+const total = segs.reduce((a,s)=>a+s.v,0);
+let angle = -Math.PI/2;
+segs.forEach(s => {
+  const sweep = (s.v/total)*Math.PI*2;
+  ctx.beginPath();
+  ctx.arc(cx,cy,r,angle,angle+sweep);
+  ctx.lineWidth = lw;
+  ctx.strokeStyle = s.c;
+  ctx.lineCap = 'butt';
+  ctx.stroke();
+  angle += sweep + 0.04;
+});
+
+const events = [
+  {m:"M\u00c4RZ 2026",info:"Kick-off + M1 Start"},
+  {n:"1",d:"13.03. Fr",w:"Kick-off BotschafterInnen",z:"Zoom 180min",h:"\u2713 Erledigt",t:"t-ml",mod:"M1"},
+  {n:"2",d:"18.03. Mi",w:"Promptsprechstunde",z:"Teams 60min",h:"Bringt eure ersten Fragen mit!",t:"t-ps"},
+  {n:"3",d:"25.03. Mi",w:"Promptsprechstunde",z:"Teams 60min",h:"",t:"t-ps"},
+  {n:"4",d:"26.03. Do 9:00",w:"Live: Dein AI Chat einrichten",z:"Teams 60min",h:"Vorbereitung: Dok 05 lesen, AI Chat \u00f6ffnen",t:"t-ml",mod:"M1"},
+  {n:"",d:"28.03.\u201313.04.",w:"Selbstlernphase: AI Chat ausprobieren + Prompts testen",z:"async",h:"Ergebnisse im Kanal teilen \u2014 auch Fails!",t:"t-as",mod:"M1"},
+  {m:"APRIL 2026",info:"M1 abschlie\u00dfen, M2+M3 starten"},
+  {n:"5",d:"15.04. Mi",w:"Promptsprechstunde",z:"Teams 60min",h:"Was lief in der Selbstlernphase?",t:"t-ps"},
+  {n:"6",d:"16.04. Do 9:00",w:"Live: Prompt-Werkstatt",z:"Teams 90min",h:"Gute Prompts bauen, Presets anlegen, Assistenten-Review",t:"t-ml",mod:"M1"},
+  {n:"7",d:"21.04. Di",w:"Botschafter-Call #1",z:"Teams 90min",h:"Spielregeln & Governance (30min). Erste Use Cases zeigen.",t:"t-bc"},
+  {n:"8",d:"22.04. Mi",w:"Promptsprechstunde",z:"Teams 60min",h:"",t:"t-ps"},
+  {n:"9",d:"23.04. Do 9:00",w:"Use-Case-Check-in #1",z:"Teams 90min",h:"Erste Erfahrungen: Was habt ihr ausprobiert?",t:"t-uc"},
+  {n:"10",d:"29.04. Mi",w:"Promptsprechstunde",z:"Teams 60min",h:"",t:"t-ps"},
+  {n:"11",d:"30.04. Do 9:00",w:"Live: KI + Daten \u2014 Tabellen, Excel, Analyse",z:"Teams 90min",h:"Eigene Dateien mitbringen!",t:"t-ml",mod:"M2"},
+  {m:"MAI 2026",info:"M2 abschlie\u00dfen, M3 starten"},
+  {n:"12",d:"06.05. Mi",w:"Promptsprechstunde",z:"Teams 60min",h:"",t:"t-ps"},
+  {n:"13",d:"12.05. Di",w:"Botschafter-Call #2",z:"Teams 90min",h:"Use-Case-Showcase (3\u20134 Slots). Daten-Tipps teilen.",t:"t-bc"},
+  {n:"14",d:"13.05. Mi",w:"Promptsprechstunde",z:"Teams 60min",h:"",t:"t-ps"},
+  {n:"15",d:"20.05. Mi",w:"Promptsprechstunde",z:"Teams 60min",h:"",t:"t-ps"},
+  {n:"16",d:"21.05. Do 9:00",w:"Live: Use Cases bewerten \u2014 Scorecard + Priorisierung",z:"Teams 90min",h:"Eigene Use Cases mitbringen",t:"t-ml",mod:"M3"},
+  {n:"17",d:"27.05. Mi",w:"Promptsprechstunde",z:"Teams 60min",h:"",t:"t-ps"},
+  {n:"18",d:"28.05. Do 9:00",w:"Use-Case-Check-in #2",z:"Teams 90min",h:"Pilot-Status: Was l\u00e4uft, was hakt?",t:"t-uc"},
+  {n:"\u2605",d:"31.05.",w:"Meilenstein: Etappe 1 abgeschlossen",z:"\u2014",h:"Alle produktiv mit KI",t:"t-as",ms:true},
+  {m:"JUNI 2026 \u2014 ETAPPE 2",info:"KI-Konzept erarbeiten"},
+  {n:"19",d:"03.06. Mi",w:"Promptsprechstunde",z:"Teams 60min",h:"",t:"t-ps"},
+  {n:"20",d:"04.06. Do 9:00",w:"Live: KI-Konzept \u2014 Template + Peer-Gruppen",z:"Teams 90min",h:"Template kennenlernen, Peer-Gruppen bilden",t:"t-ml",mod:"M4"},
+  {n:"21",d:"09.06. Di",w:"Botschafter-Call #3",z:"Teams 90min",h:"KI-Konzept: Fragen kl\u00e4ren. Wahlmodul-Anmeldung.",t:"t-bc"},
+  {n:"22",d:"17.06. Mi",w:"Promptsprechstunde",z:"Teams 60min",h:"Biweekly ab jetzt",t:"t-ps"},
+  {n:"23",d:"18.06. Do 9:00",w:"Use-Case-Check-in #3",z:"Teams 90min",h:"Use Cases skalieren?",t:"t-uc"},
+  {n:"24",d:"25.06. Do 9:00",w:"Live: KI-Konzept \u2014 Review + Sch\u00e4rfen",z:"Teams 90min",h:"Peer-Feedback, Roadmap finalisieren",t:"t-ml",mod:"M4"},
+  {m:"JULI 2026",info:"Konzept fertig, Multiplikation starten"},
+  {n:"25",d:"01.07. Mi",w:"Trainer-Sprechstunde",z:"Teams 60min",h:"Neues Format: Fokus Weitergabe & Multiplikation",t:"t-ps"},
+  {n:"26",d:"02.07. Do 9:00",w:"Live: Train-the-Trainer \u2014 Dein erstes Bereichstraining",z:"Teams 90min",h:"Mini-Workshop planen, Widerst\u00e4nde handhaben",t:"t-ml",mod:"M5"},
+  {n:"\u2605",d:"Anfang Juli",w:"Meilenstein: KI-Konzept V1 fertig",z:"\u2014",h:"Reif f\u00fcr AI Day",t:"t-as",ms:true},
+  {n:"27",d:"07.07. Di",w:"Botschafter-Call #4",z:"Teams 90min",h:"EU AI Act Kompakt (30min). Konzepte vorstellen.",t:"t-bc"},
+  {n:"28",d:"09.07. Do 9:00",w:"Use-Case-Check-in #4",z:"Teams 90min",h:"Multiplikation: Wie reagiert mein Team?",t:"t-uc"},
+  {n:"29",d:"15.07. Mi",w:"Trainer-Sprechstunde",z:"Teams 60min",h:"",t:"t-ps"},
+  {n:"30",d:"29.07. Mi",w:"Trainer-Sprechstunde",z:"Teams 60min",h:"",t:"t-ps"},
+  {n:"31",d:"30.07. Do 9:00",w:"Use-Case-Check-in #5",z:"Teams 90min",h:"Best Practices sammeln",t:"t-uc"},
+  {m:"AUGUST 2026",info:"Ergebnisse sichtbar machen"},
+  {n:"32",d:"04.08. Di",w:"Botschafter-Call #5",z:"Teams 90min",h:"AI Day Format + Pitch-Tipps",t:"t-bc"},
+  {n:"33",d:"05.08. Mi",w:"Trainer-Sprechstunde",z:"Teams 60min",h:"",t:"t-ps"},
+  {n:"34",d:"13.08. Do 9:00",w:"Live: AI Day Vorbereitung \u2014 Pitch + Storytelling",z:"Teams 90min",h:"Ergebnisse aufbereiten, Pitch \u00fcben",t:"t-ml",mod:"M6"},
+  {n:"35",d:"19.08. Mi",w:"Trainer-Sprechstunde",z:"Teams 60min",h:"",t:"t-ps"},
+  {n:"36",d:"20.08. Do 9:00",w:"Use-Case-Check-in #6",z:"Teams 90min",h:"Pitch-Generalprobe",t:"t-uc"},
+  {m:"SEPTEMBER 2026",info:"AI Day + Verstetigung"},
+  {n:"37",d:"01.09. Di",w:"Botschafter-Call #6",z:"Teams 90min",h:"Letzte Vorbereitungen. R\u00fcckblick Programm.",t:"t-bc"},
+  {n:"38",d:"02.09. Mi",w:"Trainer-Sprechstunde",z:"Teams 60min",h:"",t:"t-ps"},
+  {n:"\u2605",d:"22.09. Mo",w:"AI Day",z:"halber/ganzer Tag",h:"Showcase, Awards, GL-Pr\u00e4sentation \u2014 H\u00f6hepunkt des Jahres",t:"t-as",ms:true},
+];
+
+const cal = document.getElementById('cal');
+cal.innerHTML = '<div class="row hdr"><div>#</div><div>Wann</div><div>Was</div><div>Format</div><div>Hinweise</div></div>';
+events.forEach(e => {
+  if (e.m) {
+    cal.innerHTML += '<div class="mo-hdr"><h2>'+e.m+'</h2><span>'+(e.info||'')+'</span></div>';
+  } else {
+    cal.innerHTML += '<div class="row'+(e.ms?' row-ms':'')+'"><div class="nr">'+e.n+'</div><div style="font-size:12px;">'+e.d+'</div><div><span class="tag '+e.t+'">'+e.w+'</span>'+(e.mod?'<span class="mod">'+e.mod+'</span>':'')+'</div><div class="fmt2">'+e.z+'</div><div class="hint">'+e.h+'</div></div>';
+  }
+});
+</script>
+</body>
+</html>
